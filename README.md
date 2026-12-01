@@ -75,7 +75,11 @@ https://docs.google.com/document/d/1Fn9TGFlxzcsuaW2vjqgng_0IyirIMh9iUS6c1-b-k7M/
 1. https://docs.google.com/drawings/d/1gb887qpqrgjlWDwVVKksUCu7pm3PMif0XFoIop3I1fA/edit
 
 
-2. In your Devlog, write a few bullet points noting what you accomplished in class today on your Final.
+2. 
+    - Finally fixed all animation errors. My walking animation wasn't working properly because I had the forward/back and left/right movements in separate if statements. My jumping animation wasn't working properly because I had the _jumping bool nested in the if statement for the non-animated jumping motion. Due to this, the _jumping bool was only set to true as soon as the player pressed space, not while it was in the air, and it was set to false otherwise. To fix these, I simply moved the forward/back and left/right movements in a nested if statement, using else if to separate them, and I moved the _jumping bool to my ground collision methods.
+
+
+    - Finally fixed double jumping. This issue was similar to how my jumping animation didn't work. I had accidentally voided the _isGrounded check in my code by having it in two different places, so the Katamari was still able to jump mid-air. To fix this, rather than having the _isGrounded bool in two places, I changed it so that it was only under the collision methods. I also changed my OnCollisionEnter() method to OnCollisionExit, to ensure that it checked whether or not the Katamari was on the ground.
 
  
 
